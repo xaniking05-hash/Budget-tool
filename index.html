@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Money Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Money Tracker</h1>
+    <div class="tabs">
+      <button onclick="showTab('dashboard')">Dashboard</button>
+      <button onclick="showTab('income')">Income Setup</button>
+      <button onclick="showTab('add-expense')">Add Expense</button>
+      <button onclick="showTab('summary')">Summary</button>
+    </div>
+
+    <div id="dashboard" class="tab-content">
+      <h2>Welcome to Your Budget App</h2>
+      <p>Use the tabs to set up your income, add expenses, and view your summary.</p>
+    </div>
+
+    <div id="income" class="tab-content hidden">
+      <h2>Income Setup</h2>
+      <label>Monthly Income: $<input type="number" id="income-amount" /></label>
+      <label>Save %: <input type="number" id="percent-save" value="10" /></label>
+      <label>Spend %: <input type="number" id="percent-spend" value="70" /></label>
+      <label>Give %: <input type="number" id="percent-give" value="20" /></label>
+      <button onclick="calculateBudgets()">Calculate Budgets</button>
+      <div id="calculated-budgets"></div>
+    </div>
+
+    <div id="add-expense" class="tab-content hidden">
+      <h2>Add Expense</h2>
+      <form id="expense-form">
+        <input type="text" id="desc" placeholder="Description" required />
+        <input type="number" id="amount" placeholder="Amount" required />
+        <select id="category" required>
+          <option value="Spending">Spending</option>
+          <option value="Saving">Saving</option>
+          <option value="Giving">Giving</option>
+        </select>
+        <button type="submit">Add Expense</button>
+      </form>
+    </div>
+
+    <div id="summary" class="tab-content hidden">
+      <h2>Summary</h2>
+      <ul id="expense-list"></ul>
+      <div id="totals"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
